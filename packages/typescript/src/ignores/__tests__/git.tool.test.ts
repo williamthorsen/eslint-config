@@ -62,6 +62,27 @@ describe(buildGitIgnores, () => {
     await expect(linter.isPathIgnored('config.yml')).resolves.toBe(false);
   });
 
+  it.each([['new/.venv'], ['new/sub/.venv']])('ignores %s inside an untracked directory', async (venvDir) => {
+    using tree = createRepo({ '.gitignore': '.venv/\n' });
+    tree.write(`${venvDir}/lib/meta.json`, '{}');
+    tree.write('new/src/main.ts', '');
+
+    const linter = buildLinter(tree.dir);
+
+    await expect(linter.isPathIgnored(`${venvDir}/lib/meta.json`)).resolves.toBe(true);
+    await expect(linter.isPathIgnored('new/src/main.ts')).resolves.toBe(false);
+  });
+
+  it('omits the paths inside a listed directory', () => {
+    using tree = createRepo({ '.gitignore': '*.log\n' });
+    tree.write('logs/a.log', '');
+    tree.write('logs/b.log', '');
+
+    expect(buildGitIgnores(tree.dir)).toStrictEqual([
+      { name: gitIgnoresConfigName, basePath: tree.dir, ignores: ['logs/'] },
+    ]);
+  });
+
   it('resolves the block against the repository root when run from a nested directory', async () => {
     using tree = createRepo({ '.gitignore': 'generated/\n', 'generated/out.ts': '', 'packages/app/main.ts': '' });
     const nestedDir = tree.resolve('packages/app');
