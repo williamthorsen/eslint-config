@@ -43,19 +43,26 @@ function findRepoRoot(cwd: string): string | undefined {
 
 /**
  * Lists the untracked paths that git ignores under `root`, relative to it and `/`-separated, sorted. An ignored
- * directory is one entry ending in `/`; a tracked file never appears.
+ * directory is one entry ending in `/`, and the list omits every path inside it; a tracked file never appears.
  */
 function listGitIgnoredPaths(root: string): string[] {
-  const result = runGit(
-    ['ls-files', '-z', '--others', '--ignored', '--exclude-standard', '--directory', '--no-empty-directory'],
-    root,
-  );
+  const result = runGit(['ls-files', '-z', '--others', '--ignored', '--exclude-standard', '--directory'], root);
   if (result === undefined) return [];
 
-  return result
+  const sortedPaths = result
     .split('\0')
     .filter((entry) => entry !== '')
     .toSorted();
+
+  // Sorting places every path inside a directory immediately after the directory's own entry.
+  const keptPaths: string[] = [];
+  let enclosingDir: string | undefined;
+  for (const entry of sortedPaths) {
+    if (enclosingDir !== undefined && entry.startsWith(enclosingDir)) continue;
+    keptPaths.push(entry);
+    if (entry.endsWith('/')) enclosingDir = entry;
+  }
+  return keptPaths;
 }
 
 /** Runs git in `cwd` and returns its stdout, or `undefined` when git cannot be spawned or exits non-zero. */
