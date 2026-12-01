@@ -50,6 +50,7 @@ const rules: Linter.RulesRecord = {
   'unicorn/prefer-node-protocol': 'warn', // 🔴🟠
   'unicorn/prefer-number-coercion': 'off', // 🔴⚫ Number() and parseInt() differ; the auto-fix can change behavior
   'unicorn/prefer-number-properties': 'warn', // 🔴🟠
+  'unicorn/prefer-options-parameter': 'warn', // 🔴🟠 Reports signature shape, not a defect, and has no fix
   'unicorn/prefer-query-selector': 'warn', // 🔴🟠
   'unicorn/prefer-simple-condition-first': 'off', // 🔴⚫ Reorders conditions away from reading order; its unsafe report includes no fix
   'unicorn/prefer-simplified-conditions': 'off', // 🔴⚫ Rewrites guard clauses in ways that can reduce readability

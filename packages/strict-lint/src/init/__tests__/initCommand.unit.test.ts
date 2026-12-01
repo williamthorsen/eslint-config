@@ -31,7 +31,7 @@ describe(runInit, () => {
 
   // A fallback root is the case that a reader most needs qualified: The cascade may not be the one that they expect.
   it('qualifies a project root reached by fallback', () => {
-    using tree = makeTree({ 'package.json': '{}' }, { hasRootMarker: false });
+    using tree = makeTree({ files: { 'package.json': '{}' }, hasRootMarker: false });
     const reported = captureConsole();
 
     runInit([], tree.dir);
@@ -120,7 +120,7 @@ describe(runInit, () => {
 
   // A file where the `.config` directory belongs makes the write fail at `mkdir`.
   it('reports a failed write on stderr and returns a non-zero code', () => {
-    using tree = makeTree({ '.config': '' });
+    using tree = makeTree({ files: { '.config': '' } });
     const reported = captureConsole();
 
     expect(runInit([], tree.dir)).toBe(1);
@@ -149,7 +149,10 @@ function captureConsole(): { error: () => string; info: () => string } {
 }
 
 /** Creates a throwaway tree with a project-root marker, unless `hasRootMarker` is false. */
-function makeTree(files: Record<string, string> = {}, { hasRootMarker = true } = {}): TempTree {
+function makeTree({
+  files = {},
+  hasRootMarker = true,
+}: { files?: Record<string, string>; hasRootMarker?: boolean } = {}): TempTree {
   return createTempTree(hasRootMarker ? { [ROOT_MARKER]: '', ...files } : files, { prefix: 'strict-lint-init-unit-' });
 }
 
