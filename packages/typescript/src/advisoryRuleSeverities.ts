@@ -21,6 +21,7 @@ export const advisoryRuleSeverities = {
   'unicorn/prefer-includes': 'warn',
   'unicorn/prefer-node-protocol': 'warn',
   'unicorn/prefer-number-properties': 'warn',
+  'unicorn/prefer-options-parameter': 'warn',
   'unicorn/prefer-query-selector': 'warn',
   'unicorn/prefer-string-raw': 'warn',
   'unicorn/prefer-string-slice': 'warn',
