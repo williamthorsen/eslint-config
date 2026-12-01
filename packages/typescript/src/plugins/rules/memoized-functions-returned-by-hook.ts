@@ -54,7 +54,7 @@ function checkReturnedFunctions(
     }
 
     // Resolve a shorthand property to the local function that it names.
-    if (!prop.shorthand || prop.key.type !== AST_NODE_TYPES.Identifier) continue;
+    if (!prop.shorthand) continue;
 
     const functionNode = findFunctionByName(node, prop.key.name);
     if (functionNode && !isUseCallbackOrUseMemo(functionNode.parent)) {
