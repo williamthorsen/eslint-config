@@ -33,7 +33,7 @@
     "eslint-plugin-n": "catalog:",
     "globals": "17.14.0",
     "jiti": "2.7.0",
-    "lefthook": "2.2.2",
+    "lefthook": "2.2.4",
     "prettier": "3.10.1",
     "readyup": "catalog:",
     "rimraf": "6.1.4",
@@ -44,7 +44,7 @@
     "vitest": "catalog:",
     "zod": "4.6.7"
   },
-  "packageManager": "pnpm@12.23.0",
+  "packageManager": "pnpm@12.25.1",
   "engines": {
     "node": ">=24"
   }
