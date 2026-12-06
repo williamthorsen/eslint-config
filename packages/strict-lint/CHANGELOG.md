@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## 16.1.0 — 2026-12-06
+
+### 🎉 Features
+
+- Upgrade eslint-plugin-unicorn to 80.0.0 (#390)
+
+  Upgrades `eslint-plugin-unicorn` in `@williamthorsen/eslint-config-typescript` from 79.0.0 to 80.0.0, which adds three rules from the plugin's `recommended` preset to what consumers' lint reports and turns off `unicorn/no-async-promise-finally`. The config sets one of the new rules, `unicorn/prefer-options-parameter`, to a warning, because the rule flags the shape of a signature and does not offer a fix.
+
 ## 16.0.1 — 2026-11-21
 
 ### 📦 Dependencies

@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## 23.2.0 — 2026-12-06
+
+### 🎉 Features
+
+- Upgrades `eslint-plugin-unicorn` from 79.0.0 to 80.0.0, which enables the new `unicorn/require-spread-parentheses` and `unicorn/prefer-regexp-exec` rules from the plugin's `recommended` preset and turns off `unicorn/no-async-promise-finally`, which the preset no longer includes. (#390)
+- Sets `unicorn/prefer-options-parameter`, which unicorn 80 adds to `recommended` to flag an optional positional parameter placed before an options object, to `warn` rather than `error`, because the rule reports the shape of a signature rather than a defect and does not offer a fix. (#390)
+
+### 🐛 Bug fixes
+
+- Fixes the issue that the default config's git-ignores block omitted an ignored directory, such as `.venv/` or `node_modules/`, inside a directory that git does not track yet, which made ESLint lint files that `.gitignore` excludes. (#386)
+
+### 📦 Dependencies
+
+- Upgrades `typescript-eslint`, `@typescript-eslint/rule-tester`, and `@typescript-eslint/utils` from 8.73.0 to 8.74.0; because `@williamthorsen/eslint-config-typescript` declares `typescript-eslint` as a runtime dependency, its consumers install 8.74.0 as well. (#389)
+- Upgrades `eslint-plugin-import-x` from 4.18.1 to 4.19.0 and `eslint-plugin-package-json` from 1.14.0 to 1.15.0, two runtime dependencies of `@williamthorsen/eslint-config-typescript`. (#392)
+- Upgrades the development tooling, `lefthook` from 2.2.4 to 2.3.1, `prettier` from 3.10.1 to 3.10.2, and the dev-only `@next/eslint-plugin-next` from 16.4.6 to 16.5.0, and raises the Node pin in `.tool-versions` from 26.13.1 to 26.14.0. (#392)
+
 ## 23.1.1 — 2026-11-29
 
 ### Notes
