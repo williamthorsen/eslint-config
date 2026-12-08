@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 23.2.1 — 2026-12-08
+
+### 📦 Dependencies
+
+- Upgrades `typescript-eslint`, `@typescript-eslint/utils`, and `@typescript-eslint/rule-tester` from 8.74.0 to 8.75.0 and `@next/eslint-plugin-next` from 16.5.0 to 16.5.1, which raises the `typescript-eslint` version that `@williamthorsen/eslint-config-typescript` installs for its consumers. (#394)
+
 ## 23.2.0 — 2026-12-06
 
 ### 🎉 Features

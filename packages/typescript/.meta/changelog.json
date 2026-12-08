@@ -1,5 +1,22 @@
 [
   {
+    "version": "23.2.1",
+    "date": "2026-12-08",
+    "sections": [
+      {
+        "title": "📦 Dependencies",
+        "audience": "dev",
+        "items": [
+          {
+            "description": "Upgrades `typescript-eslint`, `@typescript-eslint/utils`, and `@typescript-eslint/rule-tester` from 8.74.0 to 8.75.0 and `@next/eslint-plugin-next` from 16.5.0 to 16.5.1, which raises the `typescript-eslint` version that `@williamthorsen/eslint-config-typescript` installs for its consumers. (#394)",
+            "hash": "8baeff3b59f0bbf08bc7aada1e61cb9ec6511014",
+            "entry": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "23.2.0",
     "date": "2026-12-06",
     "sections": [

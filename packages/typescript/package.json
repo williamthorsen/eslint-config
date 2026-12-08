@@ -1,6 +1,6 @@
 {
   "name": "@williamthorsen/eslint-config-typescript",
-  "version": "23.2.0",
+  "version": "23.2.1",
   "description": "ESLint config for TypeScript, JSON & YML",
   "keywords": [
     "eslint-config"
