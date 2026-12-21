@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## 23.3.0 — 2026-12-21
+
+### 🎉 Features
+
+- Upgrades `eslint-plugin-unicorn` from 80.0.0 to 81.0.2, which enables `unicorn/no-adjacent-block-comments`, `unicorn/no-magic-escape-sequences`, `unicorn/prefer-map-get`, `unicorn/prefer-named-character-references`, and `unicorn/prefer-string-coercion` at the severity that the plugin's recommended preset gives them. (#396)
+
+### 📦 Dependencies
+
+- Upgrades `eslint-plugin-import-x` to 4.20.4, `@next/eslint-plugin-next` to 16.5.3, and `eslint-plugin-jest-dom` to 5.12.4, all of which are bug-fix patch releases. (#396)
+
 ## 23.2.1 — 2026-12-08
 
 ### 📦 Dependencies

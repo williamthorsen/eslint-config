@@ -1,5 +1,33 @@
 [
   {
+    "version": "23.3.0",
+    "date": "2026-12-21",
+    "sections": [
+      {
+        "title": "🎉 Features",
+        "audience": "all",
+        "items": [
+          {
+            "description": "Upgrades `eslint-plugin-unicorn` from 80.0.0 to 81.0.2, which enables `unicorn/no-adjacent-block-comments`, `unicorn/no-magic-escape-sequences`, `unicorn/prefer-map-get`, `unicorn/prefer-named-character-references`, and `unicorn/prefer-string-coercion` at the severity that the plugin's recommended preset gives them. (#396)",
+            "hash": "6b56799d732b2d32fd7cb9fbfb73ea63b8a80f27",
+            "entry": 1
+          }
+        ]
+      },
+      {
+        "title": "📦 Dependencies",
+        "audience": "dev",
+        "items": [
+          {
+            "description": "Upgrades `eslint-plugin-import-x` to 4.20.4, `@next/eslint-plugin-next` to 16.5.3, and `eslint-plugin-jest-dom` to 5.12.4, all of which are bug-fix patch releases. (#396)",
+            "hash": "6b56799d732b2d32fd7cb9fbfb73ea63b8a80f27",
+            "entry": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "23.2.1",
     "date": "2026-12-08",
     "sections": [
