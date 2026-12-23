@@ -7,8 +7,6 @@ const modifiedRules: Linter.RulesRecord = {
   'n/no-process-exit': 'off', // 🔴⚫ Needed in CLI tools and scripts
   'n/no-missing-import': 'warn', // 🔴🟠
   'n/no-unpublished-import': 'warn',
-  // TODO: Enable this rule only in Node.js environments. See TOOLCHAIN-5.
-  'n/no-unsupported-features/node-builtins': 'off',
 };
 
 export const nConfig = defineConfig({
