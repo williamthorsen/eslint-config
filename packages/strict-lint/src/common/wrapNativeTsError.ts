@@ -10,6 +10,7 @@ export function wrapNativeTsError(error: unknown, filePath: string): StrictLintE
   if (hasErrorCode(error, 'ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX')) {
     return new StrictLintError(buildUnsupportedSyntaxMessage(filePath), { cause: error });
   }
+  // eslint-disable-next-line n/no-unsupported-features/node-builtins -- detects the runtimes that lack the feature
   if (hasErrorCode(error, 'ERR_UNKNOWN_FILE_EXTENSION') && !process.features.typescript) {
     return new StrictLintError(buildUnsupportedRuntimeMessage(filePath), { cause: error });
   }
