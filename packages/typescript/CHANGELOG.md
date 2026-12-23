@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 24.0.0 — 2026-12-23
+
+### 🎉 Features
+
+- 🚨 **Breaking:** Enables `n/no-unsupported-features/node-builtins` at error in `@williamthorsen/eslint-config-typescript`, so that the rule reports a Node builtin API that is newer than the `engines.node` floor of the nearest `package.json`, as well as browser APIs that Node implements as experimental, such as `navigator` and `localStorage`. (#401)
+
 ## 23.3.1 — 2026-12-23
 
 ### 🐛 Bug fixes

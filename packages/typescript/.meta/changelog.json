@@ -1,5 +1,24 @@
 [
   {
+    "version": "24.0.0",
+    "date": "2026-12-23",
+    "sections": [
+      {
+        "title": "🎉 Features",
+        "audience": "all",
+        "items": [
+          {
+            "description": "Enables `n/no-unsupported-features/node-builtins` at error in `@williamthorsen/eslint-config-typescript`, so that the rule reports a Node builtin API that is newer than the `engines.node` floor of the nearest `package.json`, as well as browser APIs that Node implements as experimental, such as `navigator` and `localStorage`. (#401)",
+            "breaking": true,
+            "migration": "Raise `engines.node` to the version that adds each reported API, and for browser code add a config block whose `files` cover that code and that sets `'n/no-unsupported-features/node-builtins': 'off'`, noting that the rule reports `navigator` in every file whether or not the block declares browser globals.",
+            "hash": "8b1928bd043f380c945fc1d8dc80b0728bbe857e",
+            "entry": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "23.3.1",
     "date": "2026-12-23",
     "sections": [

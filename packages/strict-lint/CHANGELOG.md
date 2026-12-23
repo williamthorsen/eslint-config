@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## 17.0.0 — 2026-12-23
+
+### 🎉 Features
+
+- 🚨 **Breaking:** Enable the node-builtins check in the typescript preset (#401)
+
+  Enables `n/no-unsupported-features/node-builtins` at error in `@williamthorsen/eslint-config-typescript`, which makes lint report any Node builtin API that is newer than the `engines.node` floor of the `package.json` nearest the linted file. Documents in the README how to turn the rule off in a config block whose `files` cover browser code, because the rule also reports browser APIs that Node implements as experimental, such as `navigator` and `localStorage`.
+
 ## 16.1.0 — 2026-12-06
 
 ### 🎉 Features
