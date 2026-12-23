@@ -643,7 +643,6 @@ An unscoped block applies `'warn'` everywhere, including in test files, in which
 | Dependency                      | Range      | Optional |
 | ------------------------------- | ---------- | -------- |
 | `@next/eslint-plugin-next`      | `^16.3.5`  | Yes      |
-| `@typescript-eslint/utils`      | `^8.59.1`  |          |
 | `@vitest/eslint-plugin`         | `^1.6.27`  | Yes      |
 | `eslint`                        | `>=10`     |          |
 | `eslint-plugin-jest-dom`        | `^5.10.1`  | Yes      |
