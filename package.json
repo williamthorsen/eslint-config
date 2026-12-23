@@ -28,7 +28,7 @@
     "@williamthorsen/strict-lint": "workspace:*",
     "@williamthorsen/toolbelt.vitest": "catalog:",
     "@williamthorsen/tsconfig": "workspace:*",
-    "codeassembly": "0.25.0",
+    "codeassembly": "0.26.0",
     "eslint": "catalog:",
     "eslint-plugin-n": "catalog:",
     "globals": "17.15.1",
