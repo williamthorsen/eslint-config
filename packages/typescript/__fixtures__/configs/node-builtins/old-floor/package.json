@@ -1,0 +1,8 @@
+{
+  "name": "fixtures-node-builtins-old-floor",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
