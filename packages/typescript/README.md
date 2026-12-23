@@ -122,6 +122,19 @@ Test files (`*.spec.*` / `*.test.*`) have several strict rules disabled (e.g., `
 
 `unicorn/no-top-level-side-effects` reports a module that has runtime exports and mutates global state at its top level. It keeps the plugin's default and does not report calls whose effects it cannot determine; the rule's [`checkUnknownCalls`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-top-level-side-effects.md#checkunknowncalls) option enables that check.
 
+[`n/no-unsupported-features/node-builtins`](https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/no-unsupported-features/node-builtins.md) reports a Node builtin API that is newer than the `engines.node` floor of the `package.json` nearest the linted file. It checks APIs, not option support: An option that an older Node ignores silently passes. The rule also reports browser APIs that Node implements as experimental, at every floor: `navigator` in every file, because Node defines it as a global, and `localStorage` and `sessionStorage` in a file whose config declares browser globals, such as `globals.browser`. Turn the rule off in a block that covers the browser code, whether or not that block declares globals:
+
+```ts
+import { defineConfig } from 'eslint/config';
+
+import config from '@williamthorsen/eslint-config-typescript';
+
+export default defineConfig(config, {
+  files: ['src/client/**/*.{ts,tsx}'],
+  rules: { 'n/no-unsupported-features/node-builtins': 'off' },
+});
+```
+
 ## File length
 
 `max-lines` caps a source file at 300 lines and a test file (one matched by [`patterns.testFiles`](#file-patterns)) at 500, counting neither blank lines nor comments. A test file takes the higher ceiling because its fixtures and case tables repeat setup that source code would factor out. The rule reports at `warn` and is listed in [`advisoryRuleSeverities`](#advisory-rule-severities), so it stays a warning under `strict-lint` when that map caps promotion; otherwise `strict-lint` promotes it to an error.
