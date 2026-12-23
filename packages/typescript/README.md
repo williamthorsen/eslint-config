@@ -122,17 +122,15 @@ Test files (`*.spec.*` / `*.test.*`) have several strict rules disabled (e.g., `
 
 `unicorn/no-top-level-side-effects` reports a module that has runtime exports and mutates global state at its top level. It keeps the plugin's default and does not report calls whose effects it cannot determine; the rule's [`checkUnknownCalls`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-top-level-side-effects.md#checkunknowncalls) option enables that check.
 
-[`n/no-unsupported-features/node-builtins`](https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/no-unsupported-features/node-builtins.md) reports a Node builtin API that is newer than the `engines.node` floor of the `package.json` nearest the linted file. It checks APIs, not option support: An option that an older Node ignores silently passes. In a file whose config declares browser globals, such as `globals.browser`, the rule also reports browser APIs that Node implements as experimental, such as `localStorage` and `navigator`, at every floor. Turn the rule off in the block that declares those globals:
+[`n/no-unsupported-features/node-builtins`](https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/no-unsupported-features/node-builtins.md) reports a Node builtin API that is newer than the `engines.node` floor of the `package.json` nearest the linted file. It checks APIs, not option support: An option that an older Node ignores silently passes. The rule also reports browser APIs that Node implements as experimental, at every floor: `navigator` in every file, because Node defines it as a global, and `localStorage` and `sessionStorage` in a file whose config declares browser globals, such as `globals.browser`. Turn the rule off in a block that covers the browser code, whether or not that block declares globals:
 
 ```ts
 import { defineConfig } from 'eslint/config';
-import globals from 'globals';
 
 import config from '@williamthorsen/eslint-config-typescript';
 
 export default defineConfig(config, {
   files: ['src/client/**/*.{ts,tsx}'],
-  languageOptions: { globals: globals.browser },
   rules: { 'n/no-unsupported-features/node-builtins': 'off' },
 });
 ```
