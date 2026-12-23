@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 23.3.1 — 2026-12-23
+
+### 🐛 Bug fixes
+
+- Fixes the issue that `@williamthorsen/eslint-config-typescript` declared `@typescript-eslint/utils` as a loosely ranged peer, which made every consumer declare it and installed a second copy of the `@typescript-eslint/*` packages when the consumer's version was newer than the config's pinned `typescript-eslint`. (#399)
+
 ## 23.3.0 — 2026-12-21
 
 ### 🎉 Features

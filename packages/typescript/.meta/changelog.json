@@ -1,5 +1,22 @@
 [
   {
+    "version": "23.3.1",
+    "date": "2026-12-23",
+    "sections": [
+      {
+        "title": "🐛 Bug fixes",
+        "audience": "all",
+        "items": [
+          {
+            "description": "Fixes the issue that `@williamthorsen/eslint-config-typescript` declared `@typescript-eslint/utils` as a loosely ranged peer, which made every consumer declare it and installed a second copy of the `@typescript-eslint/*` packages when the consumer's version was newer than the config's pinned `typescript-eslint`. (#399)",
+            "hash": "fcbf8d61a5b6f193f87e562509dfb08be3bf9ce6",
+            "entry": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "23.3.0",
     "date": "2026-12-21",
     "sections": [
