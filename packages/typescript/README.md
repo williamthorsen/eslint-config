@@ -122,18 +122,7 @@ Test files (`*.spec.*` / `*.test.*`) have several strict rules disabled (e.g., `
 
 `unicorn/no-top-level-side-effects` reports a module that has runtime exports and mutates global state at its top level. It keeps the plugin's default and does not report calls whose effects it cannot determine; the rule's [`checkUnknownCalls`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-top-level-side-effects.md#checkunknowncalls) option enables that check.
 
-[`n/no-unsupported-features/node-builtins`](https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/no-unsupported-features/node-builtins.md) reports a Node builtin API that is newer than the `engines.node` floor of the `package.json` nearest the linted file. It checks APIs, not option support: An option that an older Node ignores silently passes. The rule also reports browser APIs that Node implements as experimental, at every floor: `navigator` in every file, because Node defines it as a global, and `localStorage` and `sessionStorage` in a file whose config declares browser globals, such as `globals.browser`. Turn the rule off in a block that covers the browser code, whether or not that block declares globals:
-
-```ts
-import { defineConfig } from 'eslint/config';
-
-import config from '@williamthorsen/eslint-config-typescript';
-
-export default defineConfig(config, {
-  files: ['src/client/**/*.{ts,tsx}'],
-  rules: { 'n/no-unsupported-features/node-builtins': 'off' },
-});
-```
+[`n/no-unsupported-features/node-builtins`](https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/no-unsupported-features/node-builtins.md) reports a Node builtin API that is newer than the `engines.node` floor of the `package.json` nearest the linted file. It checks APIs, not option support: An option that an older Node ignores silently passes. The config sets the rule's `ignores` option to the browser APIs that Node implements only as experimental, which the rule would otherwise report at every floor: `EventSource`, `localStorage`, `navigator`, `Navigator`, `navigator.locks`, `sessionStorage`, `Storage`, `SubtleCrypto`, and `Worker`. Browser code can therefore share directories with server code without a config block of its own. A browser API that a later Node supports, such as `ErrorEvent` from Node 25, is still reported until the floor reaches that version. A consumer block that sets `ignores` replaces the shared list rather than extending it, so it restates these names alongside its own.
 
 ## File length
 
