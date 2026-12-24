@@ -2,3 +2,9 @@ packages:
   use:
     - '@williamthorsen/nmr'
     - 'readyup'
+skills:
+  use:
+    - upgrade-lint-packages
+sources:
+  - name: project
+    path: content
