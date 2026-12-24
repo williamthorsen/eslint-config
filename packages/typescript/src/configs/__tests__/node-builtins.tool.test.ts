@@ -1,3 +1,4 @@
+import globals from 'globals';
 import { describe, expect, it } from 'vitest';
 
 import { baseConfig } from '#src/baseConfig.ts';
@@ -16,6 +17,16 @@ describe('the base config', () => {
 
   it('accepts a builtin API that the package floor supports', async () => {
     const results = await lintFixture([...baseConfig, fixtureWiring], 'node-builtins/current-floor/uses-glob-sync.ts');
+
+    expect(listRuleMessages(results, ruleId)).toStrictEqual([]);
+  });
+
+  it('accepts the browser APIs that Node implements only as experimental', async () => {
+    const browserGlobals = { languageOptions: { globals: globals.browser } };
+    const results = await lintFixture(
+      [...baseConfig, fixtureWiring, browserGlobals],
+      'node-builtins/current-floor/uses-browser-apis.ts',
+    );
 
     expect(listRuleMessages(results, ruleId)).toStrictEqual([]);
   });
