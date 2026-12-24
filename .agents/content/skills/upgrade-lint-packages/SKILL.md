@@ -14,7 +14,7 @@ The skill does not take arguments. It never creates a branch, a worktree, or a c
 
 ## Scope
 
-A package is in scope when `packages/typescript/package.json` names it under `dependencies` or `peerDependencies`. Its entry under `devDependencies`, which installs a peer in this repo, and its entry in the catalog of `pnpm-workspace.yaml` are upgraded with it.
+A package is in scope when `packages/typescript/package.json` names it under `dependencies` or `peerDependencies`. Its entry under `devDependencies`, which installs a peer in this repo, and its entry in the catalog of `pnpm-workspace.yaml` are upgraded with it. So is a `devDependencies` entry that is released in lockstep with it, such as `@typescript-eslint/rule-tester` with `typescript-eslint`.
 
 Two of those packages are out of scope, because neither supplies a rule: `readyup` and `typescript`. `@tsconfig/strictest` is out of scope as well: The "Gotchas" section of `AGENTS.md` states how an upgrade of it is mirrored.
 
