@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 24.1.0 — 2026-12-24
+
+### 🎉 Features
+
+- Adds the browser APIs that Node implements only as experimental, such as `navigator`, `localStorage`, `EventSource`, and `Worker`, to the `ignores` option of `n/no-unsupported-features/node-builtins` in `@williamthorsen/eslint-config-typescript`, so that the rule no longer reports them at every `engines.node` floor. (#403)
+
 ## 24.0.0 — 2026-12-23
 
 ### 🎉 Features
