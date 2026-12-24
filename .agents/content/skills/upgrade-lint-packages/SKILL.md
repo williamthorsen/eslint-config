@@ -42,6 +42,8 @@ For each upgrade, read the changelog of every release between the installed vers
 
 A preset that a config already extends is a collection that the config already accepts.
 
+A package under `dependencies` reaches consumers at the version that this repo declares, so its rule changes take effect with the release. A package under `peerDependencies` reaches a consumer at the version that the consumer installs: The upgrade of its `devDependencies` entry changes what this repo tests against, and its rule changes reach consumers only when the peer range's floor rises. State which case each upgrade is, and propose a higher floor only when a config needs the newer version.
+
 Report a release whose changelog is missing, or does not state its rule changes, as unverified. Never report it as unchanged.
 
 ### 4. Confirm once, then file
