@@ -7,7 +7,7 @@ import { ensureExtendsElement } from '#src/utils/ensureExtendsElement.ts';
 const REACT_HOOKS_PREFIX = 'react-hooks/';
 const ESLINT_REACT_PREFIX = '@eslint-react/';
 
-/** Builds the React config: @eslint-react's type-checked recommended set, react-hooks, and the sky-pilot React rules. */
+/** Builds the React config: @eslint-react's type-checked recommended set, react-hooks, and the sky-pilot rules. */
 export async function createReactConfig(): Promise<Config[]> {
   const { default: eslintReactPlugin } = await import('@eslint-react/eslint-plugin');
   const { default: reactHooksPlugin } = await import('eslint-plugin-react-hooks');
