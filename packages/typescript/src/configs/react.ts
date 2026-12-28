@@ -1,31 +1,40 @@
+import type { Linter } from 'eslint';
 import { type Config, defineConfig } from 'eslint/config';
 
 import { skyPilotReactConfigs } from '#src/plugins/eslint-plugin-sky-pilot-react.ts';
 import { ensureExtendsElement } from '#src/utils/ensureExtendsElement.ts';
 
-/** Builds the React config: the react and react-hooks recommended sets plus the sky-pilot React rules. */
+const REACT_HOOKS_PREFIX = 'react-hooks/';
+const ESLINT_REACT_PREFIX = '@eslint-react/';
+
+/** Builds the React config: @eslint-react's type-checked recommended set, react-hooks, and the sky-pilot React rules. */
 export async function createReactConfig(): Promise<Config[]> {
-  const { default: reactPlugin } = await import('eslint-plugin-react');
+  const { default: eslintReactPlugin } = await import('@eslint-react/eslint-plugin');
   const { default: reactHooksPlugin } = await import('eslint-plugin-react-hooks');
 
   return defineConfig({
     extends: [
-      reactPlugin.configs.flat.recommended, //
+      eslintReactPlugin.configs['recommended-type-checked'],
       ensureExtendsElement(reactHooksPlugin.configs.flat['recommended-latest']),
       skyPilotReactConfigs.recommended,
     ],
     rules: {
-      'react/prop-types': 'off',
-      'react/react-in-jsx-scope': 'off',
-      'react/jsx-uses-react': 'off',
-    },
-    settings: {
-      react: {
-        // `'detect'` resolves the React version via `context.getFilename()`, removed in ESLint 10,
-        // so eslint-plugin-react@7 crashes on it. Pin a default; consumers override this setting to
-        // match their React version (flat-config `settings` merge, last wins).
-        version: '19.0',
-      },
+      // react-hooks owns the hooks and React Compiler rules, which @eslint-react ports under the same names.
+      ...listHooksCounterpartsOff(eslintReactPlugin.configs['disable-conflict-eslint-plugin-react-hooks']),
+      '@eslint-react/dom-no-unsafe-target-blank': 'error',
+      '@eslint-react/no-missing-component-display-name': 'error',
     },
   });
 }
+
+// region | Helpers
+
+/** Maps each `react-hooks/{name}` in @eslint-react's conflict config to `@eslint-react/{name}`, turned off. */
+function listHooksCounterpartsOff(conflictConfig: Linter.Config): Linter.RulesRecord {
+  return Object.fromEntries(
+    Object.keys(conflictConfig.rules ?? {})
+      .filter((name) => name.startsWith(REACT_HOOKS_PREFIX))
+      .map((name) => [`${ESLINT_REACT_PREFIX}${name.slice(REACT_HOOKS_PREFIX.length)}`, 'off']),
+  );
+}
+// endregion | Helpers

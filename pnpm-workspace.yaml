@@ -32,7 +32,6 @@ peerDependencyRules:
   allowedVersions:
     'eslint-plugin-jest-dom>eslint': '>=10'
     'eslint-plugin-jsx-a11y>eslint': '>=10'
-    'eslint-plugin-react>eslint': '>=10'
 
 savePrefix: ''
 
@@ -40,6 +39,6 @@ savePrefix: ''
 # which can signal a compromised publisher.
 trustPolicy: no-downgrade
 # semver@6.3.1 lacks provenance and was published after provenance-bearing 7.x releases, but its line
-# never had provenance, and @babel/core and eslint-plugin-react still require semver 6.
+# never had provenance, and @babel/core still requires semver 6.
 trustPolicyExclude:
   - semver@6.3.1

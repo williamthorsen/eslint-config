@@ -16,11 +16,11 @@ const packagesUnderGuard = ['typescript'];
 // Framework plugins that the package loads only through a dynamic `import()` in `createConfig`. Consumers install
 // them as devDependencies, so they must never appear in the static graph.
 const optInPlugins = [
+  '@eslint-react/eslint-plugin',
   '@next/eslint-plugin-next',
   '@vitest/eslint-plugin',
   'eslint-plugin-jest-dom',
   'eslint-plugin-jsx-a11y',
-  'eslint-plugin-react',
   'eslint-plugin-react-hooks',
   'eslint-plugin-testing-library',
 ];
