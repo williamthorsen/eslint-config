@@ -70,6 +70,10 @@ TypeScript rejects a `.ts` specifier unless the tsconfig owning the file sets `r
 
 ESLint merges `settings` deeply, so an override adding a resolver key of its own keeps the shipped alias; see the [`paths` snippet](#import-cycles).
 
+## Migrating to v25
+
+v25 builds `createConfig.react()` on `@eslint-react/eslint-plugin` in place of `eslint-plugin-react`: The optional peer changes, and React rule ids other than `react-hooks/` ones become `@eslint-react/`. See [Migrating to v25](https://github.com/williamthorsen/eslint-config/blob/main/docs/migrating-to-v25.md), which maps each replaced rule to its counterpart.
+
 ## Migrating to v15
 
 v15 requires a relative specifier to name its TypeScript source, and raises the `typescript` peer floor to 5.7. See [Migrating to v15](https://github.com/williamthorsen/eslint-config/blob/main/docs/migrating-to-v15.md).
@@ -495,7 +499,7 @@ export default defineConfig(
 
 ## Framework configs (lazy-loaded)
 
-Framework-specific configs are exposed via `createConfig` so that their plugin dependencies (`eslint-plugin-react`, `@next/eslint-plugin-next`, etc.) load only when used. Every factory resolves to a config array, so spread each one (or pass them through `extends`):
+Framework-specific configs are exposed via `createConfig` so that their plugin dependencies (`@eslint-react/eslint-plugin`, `@next/eslint-plugin-next`, etc.) load only when used. Every factory resolves to a config array, so spread each one (or pass them through `extends`):
 
 ```js
 import { defineConfig } from 'eslint/config';
@@ -525,23 +529,17 @@ export default defineConfig(config, {
 
 `patterns.testFiles` covers JavaScript as well as TypeScript test files. Three of the Vitest rules read type information (`unbound-method`, `valid-title`, and `prefer-describe-function-title`), and each aborts the ESLint run rather than degrading when a file has no parser services, so `createConfig.vitest()` disables all three on JavaScript globs. That makes the scoping above safe whether or not the JavaScript test files get a type-aware parser.
 
-| Method                               | Loads                                                     |
-| ------------------------------------ | --------------------------------------------------------- |
-| `createConfig.react()`               | `eslint-plugin-react`, `eslint-plugin-react-hooks`        |
-| `createConfig.next()`                | `@next/eslint-plugin-next`                                |
-| `createConfig.jsxA11y()`             | `eslint-plugin-jsx-a11y`                                  |
-| `createConfig.reactTestingLibrary()` | `eslint-plugin-jest-dom`, `eslint-plugin-testing-library` |
-| `createConfig.vitest()`              | `@vitest/eslint-plugin`                                   |
+| Method                               | Loads                                                      |
+| ------------------------------------ | ---------------------------------------------------------- |
+| `createConfig.react()`               | `@eslint-react/eslint-plugin`, `eslint-plugin-react-hooks` |
+| `createConfig.next()`                | `@next/eslint-plugin-next`                                 |
+| `createConfig.jsxA11y()`             | `eslint-plugin-jsx-a11y`                                   |
+| `createConfig.reactTestingLibrary()` | `eslint-plugin-jest-dom`, `eslint-plugin-testing-library`  |
+| `createConfig.vitest()`              | `@vitest/eslint-plugin`                                    |
 
 This package declares these plugins as optional [peer dependencies](#peer-dependencies). A project that calls a factory declares that factory's plugins itself, and pnpm links them to this package from that declaration.
 
-`createConfig.react()` pins `settings.react.version` to a recent default, because `eslint-plugin-react`'s `'detect'` mode is incompatible with ESLint 10 (it calls a removed API). Override it to match the project's React version by appending a settings block:
-
-```js
-export default defineConfig(config, ...(await createConfig.react()), {
-  settings: { react: { version: '18.3' } },
-});
-```
+`createConfig.react()` extends `@eslint-react`'s [`recommended-type-checked` preset](https://eslint-react.xyz/docs/presets), takes the hooks and React Compiler rules from `eslint-plugin-react-hooks` in place of the preset's ports of them, and adds `@eslint-react/no-missing-component-display-name` and `@eslint-react/dom-no-unsafe-target-blank`.
 
 `createConfig.next()` leaves `settings.next.rootDir` to the consumer, and `no-html-link-for-pages` needs it to be absolute. The plugin globs the value against the working directory, and falls back to that directory when the setting is absent. Under either, a repo linted from anywhere but the app's own directory finds no pages directory, and the rule stops running without failing the lint run:
 
@@ -644,12 +642,12 @@ An unscoped block applies `'warn'` everywhere, including in test files, in which
 
 | Dependency                      | Range      | Optional |
 | ------------------------------- | ---------- | -------- |
+| `@eslint-react/eslint-plugin`   | `^5.30.10` | Yes      |
 | `@next/eslint-plugin-next`      | `^16.3.5`  | Yes      |
 | `@vitest/eslint-plugin`         | `^1.6.27`  | Yes      |
 | `eslint`                        | `>=10`     |          |
 | `eslint-plugin-jest-dom`        | `^5.10.1`  | Yes      |
 | `eslint-plugin-jsx-a11y`        | `^6.10.2`  | Yes      |
-| `eslint-plugin-react`           | `^7.37.5`  | Yes      |
 | `eslint-plugin-react-hooks`     | `^7.1.1`   | Yes      |
 | `eslint-plugin-testing-library` | `^7.16.2`  | Yes      |
 | `readyup`                       | `>=0.33.0` | Yes      |
