@@ -43,6 +43,13 @@ describe('createConfig.react()', () => {
 
     expect(listRuleMessages(results, '@typescript-eslint/no-unused-vars')).toStrictEqual([]);
   });
+
+  it('lints a JavaScript file without type information', async () => {
+    const results = await lintFixture([...baseConfig, ...(await createConfig.react())], 'conditional-render.jsx');
+
+    expect(listRuleMessages(results, '@eslint-react/no-leaked-conditional-rendering')).toStrictEqual([]);
+    expect(results).toHaveLength(1);
+  });
 });
 
 // region | Helpers

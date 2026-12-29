@@ -1,6 +1,7 @@
 import type { Linter } from 'eslint';
 import { type Config, defineConfig } from 'eslint/config';
 
+import { javaScriptFiles } from '#src/patterns.ts';
 import { skyPilotReactConfigs } from '#src/plugins/eslint-plugin-sky-pilot-react.ts';
 import { ensureExtendsElement } from '#src/utils/ensureExtendsElement.ts';
 
@@ -12,19 +13,26 @@ export async function createReactConfig(): Promise<Config[]> {
   const { default: eslintReactPlugin } = await import('@eslint-react/eslint-plugin');
   const { default: reactHooksPlugin } = await import('eslint-plugin-react-hooks');
 
-  return defineConfig({
-    extends: [
-      eslintReactPlugin.configs['recommended-type-checked'],
-      ensureExtendsElement(reactHooksPlugin.configs.flat['recommended-latest']),
-      skyPilotReactConfigs.recommended,
-    ],
-    rules: {
-      // react-hooks owns the hooks and React Compiler rules, which @eslint-react ports under the same names.
-      ...listHooksCounterpartsOff(eslintReactPlugin.configs['disable-conflict-eslint-plugin-react-hooks']),
-      '@eslint-react/dom-no-unsafe-target-blank': 'error',
-      '@eslint-react/no-missing-component-display-name': 'error',
+  return defineConfig(
+    {
+      extends: [
+        eslintReactPlugin.configs['recommended-type-checked'],
+        ensureExtendsElement(reactHooksPlugin.configs.flat['recommended-latest']),
+        skyPilotReactConfigs.recommended,
+      ],
+      rules: {
+        // react-hooks owns the hooks and React Compiler rules, which @eslint-react ports under the same names.
+        ...listHooksCounterpartsOff(eslintReactPlugin.configs['disable-conflict-eslint-plugin-react-hooks']),
+        '@eslint-react/dom-no-unsafe-target-blank': 'error',
+        '@eslint-react/no-missing-component-display-name': 'error',
+      },
     },
-  });
+    {
+      // The base config gives JavaScript files no type information, without which a type-aware rule aborts the run.
+      files: javaScriptFiles,
+      rules: { ...eslintReactPlugin.configs['disable-type-checked'].rules },
+    },
+  );
 }
 
 // region | Helpers

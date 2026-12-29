@@ -539,7 +539,7 @@ export default defineConfig(config, {
 
 This package declares these plugins as optional [peer dependencies](#peer-dependencies). A project that calls a factory declares that factory's plugins itself, and pnpm links them to this package from that declaration.
 
-`createConfig.react()` extends `@eslint-react`'s [`recommended-type-checked` preset](https://eslint-react.xyz/docs/presets), takes the hooks and React Compiler rules from `eslint-plugin-react-hooks` in place of the preset's ports of them, and adds `@eslint-react/no-missing-component-display-name` and `@eslint-react/dom-no-unsafe-target-blank`.
+`createConfig.react()` extends `@eslint-react`'s [`recommended-type-checked` preset](https://eslint-react.xyz/docs/presets), takes the hooks and React Compiler rules from `eslint-plugin-react-hooks` in place of the preset's ports of them, and adds `@eslint-react/no-missing-component-display-name` and `@eslint-react/dom-no-unsafe-target-blank`. It turns the preset's type-aware rules off on JavaScript globs, because the base config gives JavaScript files no type information, and a type-aware rule aborts the ESLint run on a file without it.
 
 `createConfig.next()` leaves `settings.next.rootDir` to the consumer, and `no-html-link-for-pages` needs it to be absolute. The plugin globs the value against the working directory, and falls back to that directory when the setting is absent. Under either, a repo linted from anywhere but the app's own directory finds no pages directory, and the rule stops running without failing the lint run:
 
