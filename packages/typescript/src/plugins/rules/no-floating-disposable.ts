@@ -296,7 +296,7 @@ function isScopeBound(
  * is not an acquisition site. An alias or a property read yields a resource that another expression already acquired.
  */
 function readAcquisitionExpression(init: TSESTree.Expression): ResourceExpression | undefined {
-  let expression: TSESTree.Expression = init;
+  let expression = init;
   while (expression.type === AST_NODE_TYPES.AwaitExpression || expression.type === AST_NODE_TYPES.ChainExpression) {
     expression = expression.type === AST_NODE_TYPES.AwaitExpression ? expression.argument : expression.expression;
   }
