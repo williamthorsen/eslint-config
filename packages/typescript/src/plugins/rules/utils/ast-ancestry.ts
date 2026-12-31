@@ -53,7 +53,7 @@ function isEnclosingFunction(node: TSESTree.Node): node is EnclosingFunction {
  * `Program` because ESLint sets its parent to `null`, which `TSESTree.Node['parent']` declares non-nullable.
  */
 function* listAncestors(node: TSESTree.Node): Generator<TSESTree.Node> {
-  let current: TSESTree.Node = node;
+  let current = node;
   while (current.type !== AST_NODE_TYPES.Program) {
     current = current.parent;
     yield current;

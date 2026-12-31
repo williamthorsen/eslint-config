@@ -53,7 +53,7 @@ async function readDefaultExport(filePath: string): Promise<unknown> {
   if (!isRecord(loaded)) {
     return undefined;
   }
-  const resolved: unknown = await loaded['default'];
+  const resolved = await loaded['default'];
   // Normalize as ESLint does, which takes a lone config object as a one-element array and flattens a nested array.
   if (isRecord(resolved)) {
     return [resolved];
