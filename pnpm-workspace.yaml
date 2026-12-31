@@ -31,7 +31,6 @@ packages:
 
 peerDependencyRules:
   allowedVersions:
-    'eslint-plugin-jest-dom>eslint': '>=10'
     'eslint-plugin-jsx-a11y>eslint': '>=10'
 
 savePrefix: ''
