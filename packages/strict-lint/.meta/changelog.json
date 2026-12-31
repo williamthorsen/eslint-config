@@ -1,5 +1,22 @@
 [
   {
+    "version": "17.1.0",
+    "date": "2026-12-31",
+    "sections": [
+      {
+        "title": "🎉 Features",
+        "audience": "all",
+        "items": [
+          {
+            "description": "Upgrade lint packages (#410)",
+            "body": "Upgrades `typescript-eslint` to 8.79.0, which adds three rules to the `strictTypeChecked` set that `@williamthorsen/eslint-config-typescript` extends, and upgrades `eslint-plugin-import-x` to a patch release that contains rule fixes. Because the new rules report at the error level, a consumer's code that passed lint before can fail it.",
+            "hash": "cc2afec9bbe7fe12f72c787c190593a6ae469e29"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "17.0.0",
     "date": "2026-12-23",
     "sections": [

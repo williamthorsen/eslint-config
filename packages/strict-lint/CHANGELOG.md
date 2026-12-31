@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## 17.1.0 — 2026-12-31
+
+### 🎉 Features
+
+- Upgrade lint packages (#410)
+
+  Upgrades `typescript-eslint` to 8.79.0, which adds three rules to the `strictTypeChecked` set that `@williamthorsen/eslint-config-typescript` extends, and upgrades `eslint-plugin-import-x` to a patch release that contains rule fixes. Because the new rules report at the error level, a consumer's code that passed lint before can fail it.
+
 ## 17.0.0 — 2026-12-23
 
 ### 🎉 Features

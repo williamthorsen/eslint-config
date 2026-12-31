@@ -1,5 +1,45 @@
 [
   {
+    "version": "25.0.0",
+    "date": "2026-12-31",
+    "sections": [
+      {
+        "title": "🎉 Features",
+        "audience": "all",
+        "items": [
+          {
+            "description": "Replaces `eslint-plugin-react` with `@eslint-react/eslint-plugin` (`^5.30.10`) as the optional peer of `createConfig.react()`, which now extends that plugin's `recommended-type-checked` preset, keeps the hooks rules from `eslint-plugin-react-hooks`, and reports React rules under `@eslint-react/` rather than `react/`. (#407)",
+            "breaking": true,
+            "migration": "Replace `eslint-plugin-react` with `@eslint-react/eslint-plugin` in the project's devDependencies, delete any `settings.react.version` override and any `eslint-plugin-react>eslint` peer exemption, and rename each `react/` rule ID in overrides and disable directives to its `@eslint-react/` counterpart as [Migrating to v25](https://github.com/williamthorsen/eslint-config/blob/main/docs/migrating-to-v25.md) states, deleting each override or directive whose rule does not have a counterpart and expecting new violations from rules that the new preset enables and the old one did not.",
+            "hash": "ecab4f125e9aa9a42198f929227205ef0e9c4f65",
+            "entry": 1
+          },
+          {
+            "description": "Upgrades `typescript-eslint` from 8.77.0 to 8.79.0, which adds the `@typescript-eslint/no-unnecessary-type-annotations`, `@typescript-eslint/no-unsafe-never`, and `@typescript-eslint/restrict-comparison-operands` rules at the error level to the `strictTypeChecked` set that `@williamthorsen/eslint-config-typescript` extends. (#410)",
+            "hash": "cc2afec9bbe7fe12f72c787c190593a6ae469e29",
+            "entry": 1
+          }
+        ]
+      },
+      {
+        "title": "📦 Dependencies",
+        "audience": "dev",
+        "items": [
+          {
+            "description": "Upgrades `eslint-plugin-import-x` from 4.20.4 to 4.20.5, a patch release that fixes defects in existing rules, among them `import-x/no-cycle`, `import-x/no-duplicates`, and `import-x/no-extraneous-dependencies`. (#410)",
+            "hash": "cc2afec9bbe7fe12f72c787c190593a6ae469e29",
+            "entry": 2
+          },
+          {
+            "description": "Upgrades the development installs of `@vitest/eslint-plugin` to 1.6.30 and `eslint-plugin-jest-dom` to 5.12.7 without changing their peer ranges, and removes the `eslint-plugin-jest-dom>eslint` peer allowance from `pnpm-workspace.yaml`, which the plugin's own `eslint` peer range makes unnecessary. (#410)",
+            "hash": "cc2afec9bbe7fe12f72c787c190593a6ae469e29",
+            "entry": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "24.1.0",
     "date": "2026-12-24",
     "sections": [

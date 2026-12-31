@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## 25.0.0 — 2026-12-31
+
+### 🎉 Features
+
+- 🚨 **Breaking:** Replaces `eslint-plugin-react` with `@eslint-react/eslint-plugin` (`^5.30.10`) as the optional peer of `createConfig.react()`, which now extends that plugin's `recommended-type-checked` preset, keeps the hooks rules from `eslint-plugin-react-hooks`, and reports React rules under `@eslint-react/` rather than `react/`. (#407)
+- Upgrades `typescript-eslint` from 8.77.0 to 8.79.0, which adds the `@typescript-eslint/no-unnecessary-type-annotations`, `@typescript-eslint/no-unsafe-never`, and `@typescript-eslint/restrict-comparison-operands` rules at the error level to the `strictTypeChecked` set that `@williamthorsen/eslint-config-typescript` extends. (#410)
+
+### 📦 Dependencies
+
+- Upgrades `eslint-plugin-import-x` from 4.20.4 to 4.20.5, a patch release that fixes defects in existing rules, among them `import-x/no-cycle`, `import-x/no-duplicates`, and `import-x/no-extraneous-dependencies`. (#410)
+- Upgrades the development installs of `@vitest/eslint-plugin` to 1.6.30 and `eslint-plugin-jest-dom` to 5.12.7 without changing their peer ranges, and removes the `eslint-plugin-jest-dom>eslint` peer allowance from `pnpm-workspace.yaml`, which the plugin's own `eslint` peer range makes unnecessary. (#410)
+
 ## 24.1.0 — 2026-12-24
 
 ### 🎉 Features
