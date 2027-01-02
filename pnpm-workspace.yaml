@@ -29,10 +29,6 @@ minimumReleaseAgeExclude:
 packages:
   - packages/*
 
-peerDependencyRules:
-  allowedVersions:
-    'eslint-plugin-jsx-a11y>eslint': '>=10'
-
 savePrefix: ''
 
 # Refuse a release whose provenance is weaker than that of an earlier release of the same package,

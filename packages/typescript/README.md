@@ -70,6 +70,10 @@ TypeScript rejects a `.ts` specifier unless the tsconfig owning the file sets `r
 
 ESLint merges `settings` deeply, so an override adding a resolver key of its own keeps the shipped alias; see the [`paths` snippet](#import-cycles).
 
+## Migrating to v26
+
+v26 builds `createConfig.jsxA11y()` on `eslint-plugin-jsx-a11y-x` in place of `eslint-plugin-jsx-a11y`: The optional peer changes, and the rule ids and the settings key become `jsx-a11y-x`. See [Migrating to v26](https://github.com/williamthorsen/eslint-config/blob/main/docs/migrating-to-v26.md), which names the rules that the fork removes.
+
 ## Migrating to v25
 
 v25 builds `createConfig.react()` on `@eslint-react/eslint-plugin` in place of `eslint-plugin-react`: The optional peer changes, and React rule ids other than `react-hooks/` ones become `@eslint-react/`. See [Migrating to v25](https://github.com/williamthorsen/eslint-config/blob/main/docs/migrating-to-v25.md), which maps each replaced rule to its counterpart.
@@ -533,7 +537,7 @@ export default defineConfig(config, {
 | ------------------------------------ | ---------------------------------------------------------- |
 | `createConfig.react()`               | `@eslint-react/eslint-plugin`, `eslint-plugin-react-hooks` |
 | `createConfig.next()`                | `@next/eslint-plugin-next`                                 |
-| `createConfig.jsxA11y()`             | `eslint-plugin-jsx-a11y`                                   |
+| `createConfig.jsxA11y()`             | `eslint-plugin-jsx-a11y-x`                                 |
 | `createConfig.reactTestingLibrary()` | `eslint-plugin-jest-dom`, `eslint-plugin-testing-library`  |
 | `createConfig.vitest()`              | `@vitest/eslint-plugin`                                    |
 
@@ -647,7 +651,7 @@ An unscoped block applies `'warn'` everywhere, including in test files, in which
 | `@vitest/eslint-plugin`         | `^1.6.27`  | Yes      |
 | `eslint`                        | `>=10`     |          |
 | `eslint-plugin-jest-dom`        | `^5.10.1`  | Yes      |
-| `eslint-plugin-jsx-a11y`        | `^6.10.2`  | Yes      |
+| `eslint-plugin-jsx-a11y-x`      | `^0.2.1`   | Yes      |
 | `eslint-plugin-react-hooks`     | `^7.1.1`   | Yes      |
 | `eslint-plugin-testing-library` | `^7.16.2`  | Yes      |
 | `readyup`                       | `>=0.33.0` | Yes      |
