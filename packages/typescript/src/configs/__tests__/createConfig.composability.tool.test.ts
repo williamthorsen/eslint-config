@@ -1,8 +1,9 @@
 import { defineConfig } from 'eslint/config';
 import { assert, describe, expect, it } from 'vitest';
 
+import { baseConfig } from '#src/baseConfig.ts';
 import { skyPilot } from '#src/plugins/index.ts';
-import { fixtureWiring, lintFixture } from '#src/test-utils/lintFixture.ts';
+import { fixtureWiring, lintFixture, typedParserSettings } from '#src/test-utils/lintFixture.ts';
 
 import { createConfig } from '../createConfig.ts';
 import { factoryCases } from '../test-utils/factoryCases.ts';
@@ -29,6 +30,20 @@ describe('createConfig composability with defineConfig', () => {
       await expect(lintFixture(composed, fixture)).resolves.toHaveLength(1);
     },
   );
+});
+
+// The README's spread example composes these factories across the whole project, so each must leave the base
+// config's JSON and YAML files to their own rules.
+describe('spreadable factories composed with the base config', () => {
+  const spreadCases = factoryCases
+    .filter(({ name }) => ['jsxA11y', 'next', 'react'].includes(name))
+    .flatMap(({ name, load }) => ['data.json', 'data.yaml'].map((fixture) => ({ name, load, fixture })));
+
+  it.each(spreadCases)(`$name: lints $fixture without error`, async ({ fixture, load }) => {
+    const composed = [...baseConfig, ...(await load()), typedParserSettings];
+
+    await expect(lintFixture(composed, fixture)).resolves.toHaveLength(1);
+  });
 });
 
 // Pin that the linter actually applies the plugin's rules under both composition forms: a composition that dropped

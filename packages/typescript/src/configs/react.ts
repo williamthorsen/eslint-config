@@ -1,7 +1,7 @@
 import type { Linter } from 'eslint';
 import { type Config, defineConfig } from 'eslint/config';
 
-import { javaScriptFiles } from '#src/patterns.ts';
+import { codeFiles, javaScriptFiles } from '#src/patterns.ts';
 import { skyPilotReactConfigs } from '#src/plugins/eslint-plugin-sky-pilot-react.ts';
 import { ensureExtendsElement } from '#src/utils/ensureExtendsElement.ts';
 
@@ -15,6 +15,8 @@ export async function createReactConfig(): Promise<Config[]> {
 
   return defineConfig(
     {
+      // Unscoped, the preset's type-aware rules reach the base config's JSON and YAML files and abort the run.
+      files: codeFiles,
       extends: [
         eslintReactPlugin.configs['recommended-type-checked'],
         ensureExtendsElement(reactHooksPlugin.configs.flat['recommended-latest']),
