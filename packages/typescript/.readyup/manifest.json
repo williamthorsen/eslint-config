@@ -52,7 +52,7 @@
           "path": "kits/default.ts"
         },
         {
-          "hash": "091434ed",
+          "hash": "1ab6fb26",
           "kind": "inline",
           "path": "../package.json",
           "paths": [
@@ -115,7 +115,7 @@
       "readyupVersion": "0.48.0",
       "source": "kits/default.ts",
       "sourceHash": "9d23e590",
-      "targetHash": "6f42067e"
+      "targetHash": "ef93b6aa"
     }
   ]
 }
