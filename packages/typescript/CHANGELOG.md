@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## 26.0.0 — 2027-01-02
+
+### 🎉 Features
+
+- 🚨 **Breaking:** Builds `createConfig.jsxA11y()` on `eslint-plugin-jsx-a11y-x`, the eslint-community fork of `eslint-plugin-jsx-a11y` whose `eslint` peer range admits ESLint 10, which changes the optional peer dependency and the rule prefix from `jsx-a11y/` to `jsx-a11y-x/`. (#414)
+
+### 🐛 Bug fixes
+
+- Fixes the issue that `createConfig.react()`, when spread beside the base config as the README shows, applied `@eslint-react`'s type-aware rules to JSON and YAML files and aborted the ESLint run. (#413)
+
 ## 25.0.0 — 2026-12-31
 
 ### 🎉 Features

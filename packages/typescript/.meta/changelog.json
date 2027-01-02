@@ -1,5 +1,35 @@
 [
   {
+    "version": "26.0.0",
+    "date": "2027-01-02",
+    "sections": [
+      {
+        "title": "🎉 Features",
+        "audience": "all",
+        "items": [
+          {
+            "description": "Builds `createConfig.jsxA11y()` on `eslint-plugin-jsx-a11y-x`, the eslint-community fork of `eslint-plugin-jsx-a11y` whose `eslint` peer range admits ESLint 10, which changes the optional peer dependency and the rule prefix from `jsx-a11y/` to `jsx-a11y-x/`. (#414)",
+            "breaking": true,
+            "migration": "Replace `eslint-plugin-jsx-a11y` with `eslint-plugin-jsx-a11y-x`, rename each `jsx-a11y/` rule id to `jsx-a11y-x/`, move any `settings['jsx-a11y']` block to `settings['jsx-a11y-x']` because the fork ignores the old key without an error, and delete any directive or override that names `accessible-emoji`, `label-has-for`, or `no-onchange`, which the fork removes (see `docs/migrating-to-v26.md`).",
+            "hash": "3b268c6f57b510484a53e414b08c8888eac7866f",
+            "entry": 1
+          }
+        ]
+      },
+      {
+        "title": "🐛 Bug fixes",
+        "audience": "all",
+        "items": [
+          {
+            "description": "Fixes the issue that `createConfig.react()`, when spread beside the base config as the README shows, applied `@eslint-react`'s type-aware rules to JSON and YAML files and aborted the ESLint run. (#413)",
+            "hash": "2f87b4655e7edb830ee5f1cb78e358ae39a1d717",
+            "entry": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
     "version": "25.0.0",
     "date": "2026-12-31",
     "sections": [
