@@ -11,7 +11,7 @@ catalog:
   '@williamthorsen/toolbelt.vitest': '0.14.1'
   eslint: '10.17.0'
   eslint-plugin-n: '18.6.0'
-  readyup: '0.48.0'
+  readyup: '0.48.1'
   typescript: '6.0.3'
   typescript-eslint: '8.79.0'
   vitest: '5.1.2'
