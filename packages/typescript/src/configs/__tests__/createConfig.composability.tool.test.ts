@@ -62,6 +62,18 @@ describe('createConfig.next includes the plugin rules', () => {
   });
 });
 
+describe('createConfig.jsxA11y includes the plugin rules', () => {
+  it.each(['direct argument', 'extends'] as const)(`applies a jsx-a11y-x rule when composed via %s`, async (form) => {
+    const jsxA11y = await createConfig.jsxA11y();
+    const composed =
+      form === 'extends' ? defineConfig(fixtureWiring, { extends: jsxA11y }) : defineConfig(fixtureWiring, ...jsxA11y);
+
+    const results = await lintFixture(composed, 'a11y-img.tsx');
+
+    expect(results[0]?.messages.map((message) => message.ruleId)).toContain('jsx-a11y-x/alt-text');
+  });
+});
+
 describe('plugins subpath composability with defineConfig', () => {
   it('composes the exported plugin config through extends and applies its rules', async () => {
     const composed = defineConfig(fixtureWiring, { extends: [skyPilot.default.configs.recommended] });
