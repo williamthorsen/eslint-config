@@ -20,7 +20,7 @@ const optInPlugins = [
   '@next/eslint-plugin-next',
   '@vitest/eslint-plugin',
   'eslint-plugin-jest-dom',
-  'eslint-plugin-jsx-a11y',
+  'eslint-plugin-jsx-a11y-x',
   'eslint-plugin-react-hooks',
   'eslint-plugin-testing-library',
 ];

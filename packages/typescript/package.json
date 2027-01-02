@@ -78,7 +78,7 @@
     "esbuild": "0.28.2",
     "eslint": "catalog:",
     "eslint-plugin-jest-dom": "5.12.7",
-    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-jsx-a11y-x": "0.2.1",
     "eslint-plugin-react-hooks": "7.1.1",
     "eslint-plugin-testing-library": "7.16.3",
     "readyup": "catalog:",
@@ -91,7 +91,7 @@
     "@vitest/eslint-plugin": "^1.6.27",
     "eslint": ">=10",
     "eslint-plugin-jest-dom": "^5.10.1",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-testing-library": "^7.16.2",
     "readyup": ">=0.33.0",
@@ -110,7 +110,7 @@
     "eslint-plugin-jest-dom": {
       "optional": true
     },
-    "eslint-plugin-jsx-a11y": {
+    "eslint-plugin-jsx-a11y-x": {
       "optional": true
     },
     "eslint-plugin-react-hooks": {
