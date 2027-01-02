@@ -19,6 +19,7 @@ for (const [name, value] of recommendedEntries) {
 
 const modifiedRules: Linter.RulesRecord = {
   'eslint-comments/disable-enable-pair': ['error', { allowWholeFile: true }],
+  'eslint-comments/require-description': 'warn',
 };
 
 export const eslintCommentsConfig = defineConfig({

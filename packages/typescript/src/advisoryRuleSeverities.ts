@@ -7,6 +7,8 @@ export const advisoryRuleSeverities = {
   '@typescript-eslint/no-import-type-side-effects': 'warn',
   '@typescript-eslint/no-unnecessary-type-arguments': 'warn',
 
+  'eslint-comments/require-description': 'warn',
+
   'max-lines': 'warn',
 
   'sky-pilot/no-split-imports': 'warn',

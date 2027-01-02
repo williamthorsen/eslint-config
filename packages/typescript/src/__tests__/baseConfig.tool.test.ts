@@ -122,6 +122,20 @@ describe('baseConfig', () => {
     expect(result?.messages.map((message) => message.ruleId)).toContain('sky-pilot/no-real-time-sleep');
   });
 
+  it('warns on a bare directive and accepts one with a reason', async () => {
+    const linter = new ESLint({ overrideConfig: baseConfig, overrideConfigFile: true });
+    const ruleId = 'eslint-comments/require-description';
+    const [result] = await linter.lintText(
+      '// eslint-disable-next-line no-debugger\ndebugger;\n// eslint-disable-next-line no-debugger -- example\ndebugger;\n',
+      { filePath: 'src/main.js' },
+    );
+
+    expect(result?.messages.filter((message) => message.ruleId === ruleId)).toStrictEqual([
+      expect.objectContaining({ line: 1, severity: 1 }),
+    ]);
+    expect(advisoryRuleSeverities).toHaveProperty([ruleId], 'warn');
+  });
+
   it('keeps the ceiling when advisoryRuleSeverities sets the severity', async () => {
     const linter = new ESLint({
       overrideConfig: [...baseConfig, { rules: { ...advisoryRuleSeverities } }],

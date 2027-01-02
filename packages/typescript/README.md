@@ -618,7 +618,9 @@ Only the readyup entries are scoped, because `.readyup/` also contains authored 
 
 ## Advisory rule severities
 
-`advisoryRuleSeverities` maps the rules that this config sets (`@typescript-eslint/no-deprecated`, the two type-import rules `@typescript-eslint/no-import-type-side-effects` and `sky-pilot/no-split-imports`, most of the `unicorn` `prefer-*` set, `max-lines`, and their neighbours) to `'warn'`, because they report style, structure, and modernization advice rather than defects. Rules that this config disables outright are not included.
+`advisoryRuleSeverities` maps the rules that this config sets (`@typescript-eslint/no-deprecated`, the two type-import rules `@typescript-eslint/no-import-type-side-effects` and `sky-pilot/no-split-imports`, `eslint-comments/require-description`, most of the `unicorn` `prefer-*` set, `max-lines`, and their neighbours) to `'warn'`, because they report style, structure, and modernization advice rather than defects. Rules that this config disables outright are not included.
+
+Add a reason after `--` on ESLint directives, for example `// eslint-disable-next-line no-console -- CLI output goes to stdout`. A missing description produces a warning.
 
 Use it with [`@williamthorsen/strict-lint`](https://www.npmjs.com/package/@williamthorsen/strict-lint) to exempt them from error promotion, so that a stricter CI run still fails on genuine defects only:
 
