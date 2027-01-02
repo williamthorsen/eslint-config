@@ -44,6 +44,15 @@ describe('createConfig.react()', () => {
     expect(listRuleMessages(results, '@typescript-eslint/no-unused-vars')).toStrictEqual([]);
   });
 
+  it('reports a type-aware rule on a TSX file', async () => {
+    const results = await lintFixture(
+      [...baseConfig, ...(await createConfig.react()), typedParserSettings],
+      'conditional-render.tsx',
+    );
+
+    expect(listRuleMessages(results, '@eslint-react/no-leaked-conditional-rendering')).not.toHaveLength(0);
+  });
+
   it('lints a JavaScript file without type information', async () => {
     const results = await lintFixture([...baseConfig, ...(await createConfig.react())], 'conditional-render.jsx');
 
